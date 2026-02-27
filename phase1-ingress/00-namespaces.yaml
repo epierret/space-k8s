@@ -1,0 +1,29 @@
+# Namespaces pour les zones gazeous et rocky
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: earth-ns
+  labels:
+    zone: rocky
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pluto-ns
+  labels:
+    zone: rocky
+    deprecated: "true"  # Pluton est déprécié !
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mars-ns
+  labels:
+    zone: rocky
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jupiter-ns
+  labels:
+    zone: gaseous

@@ -1,0 +1,66 @@
+# Service pour Pluton
+apiVersion: v1
+kind: Service
+metadata:
+  name: pluto-service
+  namespace: pluto-ns
+  labels:
+    app: planet
+    name: pluto
+    deprecated: "true"
+spec:
+  selector:
+    app: planet
+    name: pluto
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+# Service pour Mars
+apiVersion: v1
+kind: Service
+metadata:
+  name: mars-service
+  namespace: mars-ns
+  labels:
+    app: planet
+    name: mars
+spec:
+  selector:
+    app: planet
+    name: mars
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+# Service pour Jupiter
+apiVersion: v1
+kind: Service
+metadata:
+  name: jupiter-service
+  namespace: jupiter-ns
+  labels:
+    app: planet
+    name: jupiter
+spec:
+  selector:
+    app: planet
+    name: jupiter
+  ports:
+  - port: 80
+    targetPort: 8080
+---
+# Service de découverte (dans earth-ns)
+apiVersion: v1
+kind: Service
+metadata:
+  name: discovery-service
+  namespace: earth-ns
+  labels:
+    app: discovery
+spec:
+  selector:
+    app: discovery
+  ports:
+  - port: 80
+    targetPort: 8080

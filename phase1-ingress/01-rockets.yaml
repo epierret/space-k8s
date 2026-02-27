@@ -1,0 +1,58 @@
+# CRD Rocket
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: rockets.space.example.com
+spec:
+  group: space.example.com
+  scope: Namespaced
+  names:
+    kind: Rocket
+    plural: rockets
+    singular: rocket
+    shortNames:
+      - rk
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                name:
+                  type: string
+                zone:
+                  type: string
+                mission:
+                  type: string
+---
+# Instances Rocket
+apiVersion: space.example.com/v1
+kind: Rocket
+metadata:
+  name: falcon-heavy
+  namespace: earth-ns
+  labels:
+    app: rocket
+    mission: to-pluto
+spec:
+  name: falcon-heavy
+  zone: rocky
+  mission: to-pluto
+---
+apiVersion: space.example.com/v1
+kind: Rocket
+metadata:
+  name: starship
+  namespace: earth-ns
+  labels:
+    app: rocket
+    mission: to-mars
+spec:
+  name: starship
+  zone: gaseous
+  mission: to-mars

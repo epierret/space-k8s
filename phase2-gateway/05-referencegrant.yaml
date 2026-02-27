@@ -1,0 +1,46 @@
+# ReferenceGrant - permet à Earth d'accéder à Pluton
+# AVANTAGE: Sécurité cross-namespace explicite !
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-earth-to-pluto
+  namespace: pluto-ns  # Dans le namespace de Pluton
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: earth-ns
+  to:
+  - group: ""
+    kind: Service
+    name: pluto-service
+---
+# ReferenceGrant pour Mars
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-earth-to-mars
+  namespace: mars-ns
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: earth-ns
+  to:
+  - group: ""
+    kind: Service
+---
+# ReferenceGrant pour Jupiter
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-earth-to-jupiter
+  namespace: jupiter-ns
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: HTTPRoute
+    namespace: earth-ns
+  to:
+  - group: ""
+    kind: Service

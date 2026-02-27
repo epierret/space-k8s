@@ -1,0 +1,31 @@
+# Valeurs communes pour les deux phases
+global:
+  environment: demo
+
+# Rockets - départ de la Terre
+rockets:
+  - name: falcon-heavy
+    zone: rocky
+    mission: to-pluto
+  - name: starship
+    zone: gaseous
+    mission: to-mars
+
+# Planètes - destination
+planets:
+  - name: Earth
+    type: rocky
+    namespace: earth-ns
+    deprecated: false
+  - name: Pluto
+    type: dwarf
+    namespace: pluto-ns
+    deprecated: true   # Pluton est déprécié !
+  - name: Mars
+    type: rocky
+    namespace: mars-ns
+    deprecated: false
+  - name: Jupiter
+    type: gaseous
+    namespace: jupiter-ns
+    deprecated: false

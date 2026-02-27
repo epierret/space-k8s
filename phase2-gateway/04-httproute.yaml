@@ -1,0 +1,70 @@
+# HTTPRoute pour la découverte des planètes
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: planet-discovery
+  namespace: earth-ns
+spec:
+  parentRefs:
+  - name: space-gateway
+  hostnames:
+  - "discovery.space.local"
+  rules:
+  # Route vers Pluton - mais c'est déprécié !
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /pluto
+    backendRefs:
+    - name: pluto-service
+      namespace: pluto-ns
+      port: 80
+    # AVANTAGE: On peut ajouter des filtres
+    filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        add:
+        - name: X-Deprecated
+          value: "true"
+        - name: X-Alternative
+          value: "Try Mars or Jupiter"
+  
+  # Route vers Mars (alternative)
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /mars
+    backendRefs:
+    - name: mars-service
+      namespace: mars-ns
+      port: 80
+  
+  # Route vers Jupiter
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /jupiter
+    backendRefs:
+    - name: jupiter-service
+      namespace: jupiter-ns
+      port: 80
+  
+  # Route par défaut - découverte intelligente
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /discover
+    backendRefs:
+    - name: discovery-service
+      namespace: earth-ns
+      port: 80
+    # AVANTAGE: On peut faire du traffic splitting
+    - name: mars-service
+      namespace: mars-ns
+      port: 80
+      weight: 60  # 60% vers Mars
+    - name: jupiter-service
+      namespace: jupiter-ns
+      port: 80
+      weight: 40  # 40% vers Jupiter
+    # Pluton a 0% car déprécié !

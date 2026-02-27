@@ -1,0 +1,14 @@
+# Service partagé
+apiVersion: v1
+kind: Service
+metadata:
+  name: space-service
+  namespace: earth-ns
+spec:
+  selector:
+    app: planet
+  ports:
+  - port: 80
+    targetPort: 8080
+  # PROBLÈME: Ce service va load-balancer vers TOUTES les planètes
+  # y compris Pluton qui est déprécié !

@@ -1,0 +1,16 @@
+# Gateway avec Cilium
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: space-gateway
+  namespace: earth-ns
+spec:
+  gatewayClassName: cilium  # Utilise Cilium
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 80
+    allowedRoutes:
+      namespaces:
+        from: All  # Permet les routes cross-namespace
+  # AVANTAGE: Cilium permet une meilleure observabilité
