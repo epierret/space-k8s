@@ -21,34 +21,77 @@ spec:
           type: object
           properties:
             spec:
-              type: object
+              type: object          # ‚Üê manquait dans ton fichier
               properties:
                 name:
                   type: string
                 type:
                   type: string
+                image:
+                  type: string
+                port:
+                  type: integrer
                 deprecated:
                   type: boolean
+
 ---
-# Instances Planet
+# Earth
 apiVersion: space.example.com/v1
 kind: Planet
 metadata:
   name: earth
-  namespace: earth-ns
+  namespace: rocky-ns
   labels:
     app: planet
     type: rocky
 spec:
   name: Earth
   type: rocky
+  image: hashicorp/http-echo:latest
+  port: 5678
   deprecated: false
+
 ---
+# Mars
+apiVersion: space.example.com/v1
+kind: Planet
+metadata:
+  name: mars
+  namespace: rocky-ns
+  labels:
+    app: planet
+    type: rocky
+spec:
+  name: Mars
+  type: rocky
+  image: hashicorp/http-echo:latest
+  port: 5678
+  deprecated: false
+
+---
+# Jupiter
+apiVersion: space.example.com/v1
+kind: Planet
+metadata:
+  name: jupiter
+  namespace: gaseous-ns
+  labels:
+    app: planet
+    type: gaseous
+spec:
+  name: Jupiter
+  type: gaseous
+  image: hashicorp/http-echo:latest
+  port: 5678
+  deprecated: false
+
+---
+# Pluto ‚Äî deprecated: true
 apiVersion: space.example.com/v1
 kind: Planet
 metadata:
   name: pluto
-  namespace: pluto-ns
+  namespace: dwarf-ns
   labels:
     app: planet
     type: dwarf
@@ -56,30 +99,6 @@ metadata:
 spec:
   name: Pluto
   type: dwarf
-  deprecated: true  # Pluton est dÈprÈciÈ !
----
-apiVersion: space.example.com/v1
-kind: Planet
-metadata:
-  name: mars
-  namespace: mars-ns
-  labels:
-    app: planet
-    type: rocky
-spec:
-  name: Mars
-  type: rocky
-  deprecated: false
----
-apiVersion: space.example.com/v1
-kind: Planet
-metadata:
-  name: jupiter
-  namespace: jupiter-ns
-  labels:
-    app: planet
-    type: gaseous
-spec:
-  name: Jupiter
-  type: gaseous
-  deprecated: false
+  image: hashicorp/http-echo:latest
+  port: 5678
+  deprecated: true                  # Pluton est d√©pr√©ci√©e !
