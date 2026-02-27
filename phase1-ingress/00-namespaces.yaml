@@ -2,28 +2,28 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: earth-ns
+  name: rocky-ns
   labels:
     zone: rocky
 ---
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: pluto-ns
+  name: dwarf-ns
   labels:
-    zone: rocky
-    deprecated: "true"  # Pluton est déprécié !
+    zone: dwarf
+    deprecated: "true"  # Pluton est dï¿½prï¿½ciï¿½ !
 ---
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: mars-ns
+  name: rocky-ns
   labels:
     zone: rocky
 ---
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: jupiter-ns
+  name: gaseous-ns
   labels:
     zone: gaseous
